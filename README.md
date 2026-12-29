@@ -19,7 +19,7 @@
 
 ### Overview
 
-Nirmaya AI V2 is an early-stage project for exploring AI-assisted healthcare document workflows and information retrieval. The product direction mentions document processing, semantic search, and context-aware AI experiences.
+Nirmaya AI V2 is an early-stage project for exploring AI-assisted healthcare document workflows and information retrieval. The repository now contains a frontend-only, responsive product prototype with synthetic data. Backend APIs, persistence, real authentication, document processing, and AI integrations are not implemented.
 
 ## Engineering principles
 
@@ -35,34 +35,37 @@ These principles describe the intended direction for implementation:
 
 | Area | Evidence in this repository | Status |
 | --- | --- | --- |
-| Application | No frontend, backend, worker, or API source files | Not implemented |
+| Frontend | Next.js App Router prototype with landing, dashboard, records, assistant, insights, profile, settings, and mock account screens | Implemented with synthetic browser-only interactions |
+| Backend and API | No FastAPI source, API routes, worker, or database connection | Not implemented |
 | AWS and Bedrock | No SDK configuration, model IDs, or infrastructure definitions | Not verified or configured |
 | Embeddings and vector search | No embedding code, index, or retrieval implementation | Not implemented |
 | PostgreSQL | No connection settings, schema, ORM models, or migrations | Not implemented |
-| Developer tooling | No dependency manifest, test suite, or build configuration | Not present |
+| Frontend tooling | `frontend/package.json`, lockfile, TypeScript, Tailwind CSS, ESLint, and Next.js build configuration | Configured |
+| Product documentation | Requirements and architecture in `docs/` | Documented; database design and setup guide remain to be added |
 | License | Root `LICENSE` file | MIT |
 
-The tracked repository consists of `README.md` and `LICENSE`. Update this table and the setup instructions as implementation is added.
+The dashboard, assistant, charts, and record library use fictional data. Forms, uploads, and assistant replies are demonstrations only; they do not create accounts, transmit files, call a backend, or provide medical advice.
 
 ### Repository snapshot
 
-This chart summarizes the implementation status recorded above. It describes this repository today, not a product capability forecast.
+This chart separates the implemented frontend prototype from the backend capabilities that remain unimplemented.
 
 ```mermaid
 pie showData
-    title Tracked implementation areas
-    "Not implemented or configured" : 5
-    "Documentation only" : 1
+    title Current implementation areas
+    "Frontend prototype" : 1
+    "Backend and data services not implemented" : 4
+    "Project documentation" : 3
 ```
 
 ## Architecture concept
 
-The diagram is a **proposed concept**, not a deployed or implemented architecture. Dashed arrows show possible future interactions. Storage, vector search, model inference, and service boundaries remain undecided.
+The frontend box is implemented as a prototype. Dashed arrows show planned interactions that are not connected yet. Storage, vector search, model inference, and service boundaries remain undecided.
 
 ```mermaid
 flowchart LR
-    U[User] -. future use .-> FE[Frontend]
-    FE -. request .-> API[Backend API]
+    U -->|prototype| FE[Next.js frontend]
+    FE -. future request .-> API[FastAPI backend, not implemented]
     API -. metadata .-> DB[(PostgreSQL, proposed)]
     API -. submit document .-> ING[Ingestion and processing]
     ING -. original files .-> STORE[Document storage, undecided]
@@ -73,7 +76,7 @@ flowchart LR
     MODEL -. response .-> API
 ```
 
-No queues, network topology, failure handling, or authorization flow can be verified yet. An implementation should define component ownership, check access before retrieval, handle partial failures and retries, and retain enough source information to inspect how a response was produced.
+The frontend currently uses local synthetic data and does not call an API. No queues, network topology, failure handling, or authorization flow are implemented. A backend implementation should define component ownership, check access before retrieval, handle partial failures and retries, and retain enough source information to inspect how a response was produced.
 
 ### Document workflow concept
 
@@ -98,7 +101,7 @@ sequenceDiagram
 
 ## Technology direction
 
-The project brief names AWS, Amazon Bedrock, vector search, and PostgreSQL as intended technologies. The repository does not confirm a specific cloud service, database product, or application framework. In particular, there is no evidence here of S3, OpenSearch, Aurora, RDS, Lambda, ECS, EKS, or any other named AWS service.
+The frontend is built with Next.js, TypeScript, Tailwind CSS, Recharts, and Lucide React. The project brief names Python, FastAPI, SQLAlchemy, PostgreSQL, and future AWS services; those backend and cloud technologies are not configured or integrated yet. There is no evidence here of S3, OpenSearch, Aurora, RDS, Lambda, ECS, EKS, or any other named AWS service.
 
 No AWS region, IAM role, credential method, network policy, or encryption configuration is defined. Record selected services and their operational responsibilities when they are implemented; do not treat this section as a deployment inventory.
 
@@ -137,39 +140,52 @@ stateDiagram-v2
 
 ```text
 .
+├── docs/
+│   ├── architecture.md
+│   └── requirements.md
+├── frontend/
+│   ├── app/          # App Router pages and global styles
+│   ├── components/   # Shared UI, layout, and chart components
+│   ├── lib/          # Synthetic data and utilities
+│   ├── types/
+│   └── package.json
 ├── LICENSE
 └── README.md
 ```
 
-The local `.venv` directory, if created, is a development environment and is not part of the tracked source tree.
+The backend folders from the planned architecture have not been created yet.
 
 ## Local setup
 
-Python is not pinned by this repository because no application or dependency manifest exists yet. Check that Python 3 is available, then create and activate a virtual environment:
+### Frontend prototype
 
 ```bash
-python3 --version
-python3 -m venv .venv
-source .venv/bin/activate
+cd frontend
+npm ci
+npm run dev
 ```
 
-On Windows PowerShell, activate it with:
+Open `http://localhost:3000`. The prototype includes the landing page, mock login and registration screens, dashboard, medical record library, scripted assistant, health insights, profile, and settings. It does not connect to an API or store submitted form data or uploaded files.
 
-```powershell
-.venv\Scripts\Activate.ps1
+To verify the frontend:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-There are no packages to install and no server command to run yet. When application code is added, document its supported Python version, dependency installation, and launch command. To leave the virtual environment, run `deactivate`.
+The frontend uses the Node.js version supported by Next.js 15 (Node.js 18.18 or later). The lockfile pins the resolved dependency tree.
 
 ## Configuration and developer commands
 
-No environment variables, configuration files, API routes, or OpenAPI specification are defined. There is no test, lint, type-check, or build configuration, so the repository currently has no project verification commands. Add commands here only after the corresponding tooling is checked in.
+Frontend dependencies and scripts are declared in `frontend/package.json`. `frontend/.env.example` reserves a public API base URL for a future backend connection; the current prototype does not read it or make API requests. Never put server secrets in `NEXT_PUBLIC_*` variables.
 
-When runtime configuration is introduced, provide a placeholder-only `.env.example`, validate required values at startup, and exclude real `.env` files and credentials from version control. Prefer short-lived or managed AWS credentials where supported; never commit access keys, tokens, private keys, or health data.
+The FastAPI backend, database configuration, and backend commands are not available yet. When introduced, keep backend secrets separate from frontend environment variables, provide placeholder-only examples, validate required values at startup, and exclude real `.env` files and credentials from version control. Never commit access keys, tokens, private keys, or health data.
 
 ## Security and privacy
 
-The repository does not demonstrate authentication, authorization, encryption, audit logging, secret management, backups, monitoring, incident response, or data retention. It provides no basis for claiming that health information is protected or that the system meets HIPAA or another regulatory requirement. Compliance depends on the implemented system, operating practices, contracts, and applicable jurisdiction.
+The frontend prototype does not implement authentication, authorization, encryption, audit logging, secret management, backups, monitoring, incident response, or data retention. Its fictional sample content is not evidence that health information is protected or that the system meets HIPAA or another regulatory requirement. Compliance depends on the implemented system, operating practices, contracts, and applicable jurisdiction.
 
 Before processing real or sensitive health information, design and review:
 
@@ -191,12 +207,12 @@ When deployment is implemented, document the reviewed infrastructure, IAM polici
 
 ## Roadmap
 
-These are suggested next steps, not existing features:
+These are suggested next steps; the frontend prototype is already in place:
 
-1. Define user workflows and implement the application and API boundaries.
-2. Select storage, database, queue, model, and vector-search services and document the reasons.
-3. Implement document ingestion, access-controlled retrieval, and model orchestration with source tracking.
-4. Add database migrations, automated checks, and reproducible local development instructions.
+1. Design the initial PostgreSQL schema and add the FastAPI modular monolith.
+2. Add a local PostgreSQL connection, health endpoint, and backend tests.
+3. Connect frontend flows to API endpoints after authentication and patient ownership behavior are defined.
+4. Select private document storage, extraction, retrieval, and AI providers only when those capabilities are scoped.
 5. Add reviewed infrastructure, observability, backup and restore, and deployment procedures.
 6. Complete privacy, security, and regulatory reviews before handling real health data.
 

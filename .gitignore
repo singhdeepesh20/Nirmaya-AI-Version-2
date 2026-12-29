@@ -1,0 +1,24 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+!.env.*.example
+!**/.env.*.example
+
+# JavaScript / Next.js
+node_modules/
+.next/
+out/
+coverage/
+npm-debug.log*
+*.tsbuildinfo
+
+# Python (for the planned backend)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local editor and OS files
+.DS_Store

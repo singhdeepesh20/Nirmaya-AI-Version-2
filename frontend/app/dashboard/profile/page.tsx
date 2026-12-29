@@ -1,0 +1,20 @@
+"use client";
+
+import { useState } from "react";
+import { MapPin, Save, ShieldCheck, UserRound } from "lucide-react";
+import { demoProfile } from "@/lib/mock-data";
+import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { useToast } from "@/components/ui/toast-provider";
+
+export default function ProfilePage() {
+  const { showToast } = useToast();
+  const [form, setForm] = useState({ name: demoProfile.name, email: demoProfile.email, phone: demoProfile.phone, birthday: demoProfile.birthday, location: demoProfile.location });
+  function update(key: keyof typeof form, value: string) { setForm((current) => ({ ...current, [key]: value })); }
+  return <>
+    <div className="page-title-row"><div><p className="eyebrow">Your personal details</p><h1>Profile</h1><p>Review the sample information shown in your demo workspace.</p></div></div>
+    <div className="synthetic-banner"><UserRound size={14} /><span>This profile is fictional sample data. Changes made here stay in the current browser session and are not saved to an account.</span></div>
+    <div className="profile-grid"><section className="surface profile-card"><SectionHeading title="Personal information" description="Details associated with this sample profile." /><div className="profile-identity"><span className="avatar avatar-lg">{demoProfile.initials}</span><div><h2>{form.name}</h2><p>Personal workspace · Member since {demoProfile.memberSince}</p></div></div><div className="form-grid"><div className="form-field"><label className="field-label" htmlFor="profile-name">Full name</label><input id="profile-name" className="field-control" value={form.name} onChange={(event) => update("name", event.target.value)} /></div><div className="form-field"><label className="field-label" htmlFor="profile-email">Email address</label><input id="profile-email" className="field-control" type="email" value={form.email} onChange={(event) => update("email", event.target.value)} /></div><div className="form-field"><label className="field-label" htmlFor="profile-phone">Phone number</label><input id="profile-phone" className="field-control" value={form.phone} onChange={(event) => update("phone", event.target.value)} /></div><div className="form-field"><label className="field-label" htmlFor="profile-birthday">Date of birth</label><input id="profile-birthday" className="field-control" value={form.birthday} onChange={(event) => update("birthday", event.target.value)} /></div><div className="form-field full"><label className="field-label" htmlFor="profile-location">Location</label><div style={{ position: "relative" }}><MapPin size={14} style={{ position: "absolute", left: 11, top: 14, color: "#9aa5a2" }} /><input id="profile-location" className="field-control" style={{ paddingLeft: 32 }} value={form.location} onChange={(event) => update("location", event.target.value)} /></div></div></div><div className="mt-18"><Button onClick={() => showToast("Demo profile changes are visible in this session only.")}><Save size={14} />Save changes</Button></div></section>
+      <aside className="stack"><section className="surface profile-card"><SectionHeading title="Workspace details" /><div className="security-row"><span className="security-icon"><ShieldCheck size={15} /></span><span><strong>Prototype workspace</strong><small>No account authentication is active.</small></span></div><div className="security-row"><span className="security-icon"><UserRound size={15} /></span><span><strong>Personal view</strong><small>Sample patient-only experience.</small></span></div><div className="security-row"><span className="security-icon"><MapPin size={15} /></span><span><strong>Demo location</strong><small>Portland, Oregon · fictional.</small></span></div></section><div className="insight-explainer"><h3>About this profile</h3><p>All names and contact details in this workspace are made up. Please don’t replace them with real personal or health information.</p></div></aside></div>
+  </>;
+}
