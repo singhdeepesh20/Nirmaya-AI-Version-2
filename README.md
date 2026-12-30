@@ -19,7 +19,7 @@
 
 ### Overview
 
-Nirmaya AI V2 is an early-stage project for exploring AI-assisted healthcare document workflows and information retrieval. The repository now contains a frontend-only, responsive product prototype with synthetic data. Backend APIs, persistence, real authentication, document processing, and AI integrations are not implemented.
+Nirmaya AI V2 is an early-stage project for exploring AI-assisted healthcare document workflows and information retrieval. The repository contains a responsive frontend prototype with synthetic data and a modular FastAPI backend with PostgreSQL models, migrations, protected APIs, and mocked external integrations. The frontend still uses local synthetic data and is not connected to the backend.
 
 ## Engineering principles
 
@@ -36,37 +36,37 @@ These principles describe the intended direction for implementation:
 | Area | Evidence in this repository | Status |
 | --- | --- | --- |
 | Frontend | Next.js App Router prototype with landing, dashboard, records, assistant, insights, profile, settings, and mock account screens | Implemented with synthetic browser-only interactions |
-| Backend and API | No FastAPI source, API routes, worker, or database connection | Not implemented |
+| Backend and API | Versioned FastAPI user, document, chat, and insights routes in `backend/` | Implemented; local storage remains a mock and runtime verification is pending |
 | AWS and Bedrock | No SDK configuration, model IDs, or infrastructure definitions | Not verified or configured |
 | Embeddings and vector search | No embedding code, index, or retrieval implementation | Not implemented |
-| PostgreSQL | No connection settings, schema, ORM models, or migrations | Not implemented |
+| PostgreSQL | Async SQLAlchemy models, connection settings, and initial Alembic migration | Implemented; live database connection not yet verified |
 | Frontend tooling | `frontend/package.json`, lockfile, TypeScript, Tailwind CSS, ESLint, and Next.js build configuration | Configured |
-| Product documentation | Requirements and architecture in `docs/` | Documented; database design and setup guide remain to be added |
+| Product documentation | Requirements, architecture, ER diagram, backend setup, and API reference | Documented |
 | License | Root `LICENSE` file | MIT |
 
 The dashboard, assistant, charts, and record library use fictional data. Forms, uploads, and assistant replies are demonstrations only; they do not create accounts, transmit files, call a backend, or provide medical advice.
 
 ### Repository snapshot
 
-This chart separates the implemented frontend prototype from the backend capabilities that remain unimplemented.
+This chart separates implemented product surfaces from planned external integrations.
 
 ```mermaid
 pie showData
     title Current implementation areas
     "Frontend prototype" : 1
-    "Backend and data services not implemented" : 4
+    "Backend and data services" : 4
     "Project documentation" : 3
 ```
 
 ## Architecture concept
 
-The frontend box is implemented as a prototype. Dashed arrows show planned interactions that are not connected yet. Storage, vector search, model inference, and service boundaries remain undecided.
+The frontend prototype and backend routes exist, but the frontend is not connected to them yet. Dashed arrows show future or unverified integrations. AWS storage, vector search, and model inference remain future work.
 
 ```mermaid
 flowchart LR
     U -->|prototype| FE[Next.js frontend]
-    FE -. future request .-> API[FastAPI backend, not implemented]
-    API -. metadata .-> DB[(PostgreSQL, proposed)]
+    FE -. future request; not connected .-> API[FastAPI backend routes]
+    API -. SQLAlchemy; connection not runtime-verified .-> DB[(PostgreSQL)]
     API -. submit document .-> ING[Ingestion and processing]
     ING -. original files .-> STORE[Document storage, undecided]
     ING -. vectors .-> IDX[Vector search, undecided]
@@ -76,7 +76,7 @@ flowchart LR
     MODEL -. response .-> API
 ```
 
-The frontend currently uses local synthetic data and does not call an API. No queues, network topology, failure handling, or authorization flow are implemented. A backend implementation should define component ownership, check access before retrieval, handle partial failures and retries, and retain enough source information to inspect how a response was produced.
+The frontend currently uses local synthetic data and does not call an API. Protected backend routes require a verified token and scope patient-owned queries. Production network topology, operational failure handling, and audit logging remain to be designed.
 
 ### Document workflow concept
 
@@ -101,7 +101,7 @@ sequenceDiagram
 
 ## Technology direction
 
-The frontend is built with Next.js, TypeScript, Tailwind CSS, Recharts, and Lucide React. The project brief names Python, FastAPI, SQLAlchemy, PostgreSQL, and future AWS services; those backend and cloud technologies are not configured or integrated yet. There is no evidence here of S3, OpenSearch, Aurora, RDS, Lambda, ECS, EKS, or any other named AWS service.
+The frontend is built with Next.js, TypeScript, Tailwind CSS, Recharts, and Lucide React. The backend foundation uses Python, FastAPI, SQLAlchemy, and PostgreSQL. AWS services remain future integrations; there is no evidence here of configured S3, OpenSearch, Aurora, RDS, Lambda, ECS, EKS, or any other deployed AWS service.
 
 No AWS region, IAM role, credential method, network policy, or encryption configuration is defined. Record selected services and their operational responsibilities when they are implemented; do not treat this section as a deployment inventory.
 
@@ -113,9 +113,9 @@ There is no chunking policy, embedding dimension, vector index, similarity metri
 
 ## Data and document lifecycle
 
-There is no PostgreSQL connection configuration, schema, SQLAlchemy model, relationship, transaction policy, connection pool, or Alembic migration. No database initialization or migration command can be recommended from the current source. Add versioned migrations and a reviewed initialization workflow before depending on a schema.
+The backend includes PostgreSQL configuration, SQLAlchemy relationships, async sessions, and an initial Alembic migration. Live PostgreSQL connectivity has not yet been verified. See [backend/README.md](backend/README.md) for migration and local setup commands.
 
-There is also no upload endpoint, file validation, malware scanning, OCR or parser, background worker, object storage integration, retention rule, or deletion workflow. Supported file formats, size limits, processing guarantees, and data lifecycle behavior remain undefined.
+The document metadata and upload workflow endpoints exist, but the local storage adapter does not store bytes or issue an upload URL. Malware scanning, OCR, background processing, production object storage, and retention operations remain future work.
 
 ### Document lifecycle concept
 
@@ -143,6 +143,7 @@ stateDiagram-v2
 ├── docs/
 │   ├── architecture.md
 │   └── requirements.md
+├── backend/         # FastAPI foundation; see backend/README.md
 ├── frontend/
 │   ├── app/          # App Router pages and global styles
 │   ├── components/   # Shared UI, layout, and chart components
@@ -153,7 +154,7 @@ stateDiagram-v2
 └── README.md
 ```
 
-The backend folders from the planned architecture have not been created yet.
+The backend contains user, document, chat, and insights modules, with storage and identity provider seams for future production integrations.
 
 ## Local setup
 
@@ -181,7 +182,7 @@ The frontend uses the Node.js version supported by Next.js 15 (Node.js 18.18 or 
 
 Frontend dependencies and scripts are declared in `frontend/package.json`. `frontend/.env.example` reserves a public API base URL for a future backend connection; the current prototype does not read it or make API requests. Never put server secrets in `NEXT_PUBLIC_*` variables.
 
-The FastAPI backend, database configuration, and backend commands are not available yet. When introduced, keep backend secrets separate from frontend environment variables, provide placeholder-only examples, validate required values at startup, and exclude real `.env` files and credentials from version control. Never commit access keys, tokens, private keys, or health data.
+Backend setup and commands are documented in [backend/README.md](backend/README.md). Backend settings are independent of frontend environment variables; keep real secrets in the untracked backend `.env` or a deployment secrets manager. Never commit access keys, tokens, private keys, or health data.
 
 ## Security and privacy
 
@@ -201,18 +202,18 @@ These are implementation requirements to address, not protections supplied by th
 
 ## Deployment and operations
 
-There are no container definitions, CI/CD workflows, infrastructure-as-code files, Kubernetes manifests, or deployment runbooks. No deployment target or AWS topology can be confirmed. Do not provision production infrastructure from the conceptual diagram alone.
+Docker and Docker Compose define a local API and PostgreSQL environment. There are no CI/CD workflows, infrastructure-as-code files, Kubernetes manifests, or deployment runbooks. No production target or AWS topology is configured.
 
 When deployment is implemented, document the reviewed infrastructure, IAM policies, network boundaries, secrets source, health checks, logs and metrics, alerting, backup and restore process, and recovery steps.
 
 ## Roadmap
 
-These are suggested next steps; the frontend prototype is already in place:
+These are suggested next steps after the backend foundation:
 
-1. Design the initial PostgreSQL schema and add the FastAPI modular monolith.
-2. Add a local PostgreSQL connection, health endpoint, and backend tests.
-3. Connect frontend flows to API endpoints after authentication and patient ownership behavior are defined.
-4. Select private document storage, extraction, retrieval, and AI providers only when those capabilities are scoped.
+1. Install the pinned backend dependencies and run the API, migrations, and tests in a local environment.
+2. Verify the PostgreSQL migration and API integration against the Compose database.
+3. Connect frontend flows after aligning the UI with the documented API contracts.
+4. Implement private document storage and upload confirmation using the storage interface.
 5. Add reviewed infrastructure, observability, backup and restore, and deployment procedures.
 6. Complete privacy, security, and regulatory reviews before handling real health data.
 

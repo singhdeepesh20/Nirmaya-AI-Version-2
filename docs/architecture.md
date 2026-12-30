@@ -1,6 +1,6 @@
 # Niramaya AI 2.0 System Architecture
 
-**Status:** Phase 1 proposed architecture
+**Status:** Backend foundation and initial modular monolith implemented; AWS integrations remain future work
 **Architecture style:** Modular monolith
 **Scope:** Local foundation and boundaries for future product capabilities. This document does not describe a deployed system.
 
@@ -82,7 +82,7 @@ sequenceDiagram
     Browser-->>Patient: Display result and source context
 ```
 
-Authentication is deferred for the Phase 1 foundation. Routes that later handle patient data must require an authenticated patient context. The local health endpoint is operational and must not expose patient data or secrets.
+The backend now has a local signed-token mode and a Cognito JWT verification path. Protected routes use the verified subject to resolve the internal user and scope data queries. See `backend/README.md` for operational setup and the remaining production security work. The local health endpoint is operational and does not expose patient data or secrets.
 
 ## Data ownership and security boundaries
 
@@ -104,7 +104,7 @@ The Phase 1 foundation does not select a model, OCR provider, object store, vect
 
 ## Local development and production shape
 
-For Phase 1, developers run the frontend, API, and PostgreSQL as local components. Each component has independent configuration. The frontend calls the local API, and the API connects to the configured local PostgreSQL instance.
+For local development, Docker Compose can run the API and PostgreSQL; each component has separate configuration. The frontend still uses synthetic data and does not call the API. The backend API can also run directly with Python and a configured PostgreSQL instance.
 
 Production topology, network boundaries, identity provider, document storage, deployment target, backups, monitoring, and recovery design remain undecided. No production deployment or compliance posture is implied by the local architecture.
 
