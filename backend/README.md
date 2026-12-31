@@ -116,10 +116,12 @@ docker compose run --rm backend alembic upgrade head
 docker compose up backend
 ```
 
-PostgreSQL is exposed on port 5432 and the API on port 8000. Override the development database
-password and token secret with environment variables before use. Compose defaults are local-only
-convenience values and must never be reused in production. Data is stored in the `postgres_data`
-volume. To discard that local database, run `docker compose down -v`.
+PostgreSQL is exposed on port 5432 and the API on port 8000. Copy the root `.env.example` to `.env`
+to configure Compose. Set `DATABASE_URL` to the `postgresql+asyncpg` Supabase URL to use Supabase;
+Compose still starts its local database service, but the API and migration command connect to the
+URL you supplied. Compose defaults are local-only convenience values and must never be reused in
+production. Local database data is stored in the `postgres_data` volume. To discard that local
+database, run `docker compose down -v`.
 
 ### Python directly
 
@@ -144,7 +146,10 @@ Check `http://localhost:8000/health`. Swagger UI is at `/api/v1/docs`; ReDoc is 
 
 Environment configuration is validated with Pydantic Settings. PostgreSQL URLs use the
 `postgresql+asyncpg://` driver form; it works for local PostgreSQL, RDS PostgreSQL, and compatible
-Supabase PostgreSQL endpoints. URL-encode special characters in credentials. Never commit `.env`.
+Supabase PostgreSQL endpoints. Copy the URL from Supabase Dashboard → Connect, use direct or
+session-pooler mode as appropriate for your network, and replace the scheme with
+`postgresql+asyncpg://`. Add `?ssl=require` to require TLS with asyncpg. URL-encode special
+characters in credentials. Never commit `.env`.
 
 ## Authentication
 

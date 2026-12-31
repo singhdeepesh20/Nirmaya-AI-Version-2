@@ -22,7 +22,7 @@ services:
       APP_ENV: development
       AUTH_MODE: development
       DEV_TOKEN_SECRET: ${DEV_TOKEN_SECRET:-local-dev-secret-change-before-use-32chars}
-      DATABASE_URL: postgresql+asyncpg://niramaya:${POSTGRES_PASSWORD:-local-only-password}@db:5432/niramaya
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://niramaya:local-only-password@db:5432/niramaya}
       ALLOWED_ORIGINS: '["http://localhost:3000"]'
       LOG_LEVEL: INFO
     ports:
