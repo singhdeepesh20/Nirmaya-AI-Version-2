@@ -102,8 +102,8 @@ The sequence below sketches a future request path. The frontend and backend rout
 ```mermaid
 sequenceDiagram
     actor User
-    participant App as Future application
-    participant API as Future API
+    participant App as Frontend prototype
+    participant API as Existing API (not connected)
     participant Retrieval as Retrieval service, undecided
     participant Model as Model provider, undecided
     User->>App: Ask a question
