@@ -17,6 +17,23 @@
 
 ---
 
+### Contents
+
+- [Overview](#overview)
+- [Project status](#project-status)
+- [Architecture concept](#architecture-concept)
+- [Technology direction](#technology-direction)
+- [AI, embeddings, and retrieval](#ai-embeddings-and-retrieval)
+- [Data and document lifecycle](#data-and-document-lifecycle)
+- [Repository layout](#repository-layout)
+- [Local setup](#local-setup)
+- [Configuration and developer commands](#configuration-and-developer-commands)
+- [Security and privacy](#security-and-privacy)
+- [Deployment and operations](#deployment-and-operations)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+
 ### Overview
 
 Nirmaya AI V2 is an early-stage project for exploring AI-assisted healthcare document workflows and information retrieval. The repository contains a responsive frontend prototype with synthetic data and a modular FastAPI backend with PostgreSQL models, migrations, protected APIs, and mocked external integrations. The frontend still uses local synthetic data and is not connected to the backend.
