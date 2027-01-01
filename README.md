@@ -243,15 +243,15 @@ gantt
     title Suggested implementation sequence (undated)
     dateFormat X
     axisFormat %s
-    section Foundations
-    Define workflows and boundaries :a1, 0, 1
-    Select storage and services    :a2, after a1, 1
-    section Core capabilities
-    Build ingestion and retrieval  :b1, after a2, 2
-    Add migrations and checks      :b2, after a2, 1
+    section Backend validation
+    Run API and migration checks  :a1, 0, 1
+    Verify Compose database       :a2, after a1, 1
+    section Product integration
+    Connect frontend to API       :b1, after a2, 2
+    Add private document storage  :b2, after a2, 2
     section Operations
-    Review security and privacy    :c1, after b1, 1
-    Add deployment and recovery    :c2, after b2, 1
+    Review security and privacy   :c1, after b1, 1
+    Add deployment and recovery   :c2, after b2, 1
 ```
 
 ## Contributing
