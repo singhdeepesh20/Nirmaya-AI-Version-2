@@ -97,7 +97,7 @@ The frontend currently uses local synthetic data and does not call an API. Prote
 
 ### Document workflow concept
 
-The sequence below sketches a possible request path. It is illustrative only; none of these services or steps are implemented in this repository.
+The sequence below sketches a future request path. The frontend and backend routes exist, but the frontend is not connected to the backend and retrieval or model calls are not implemented.
 
 ```mermaid
 sequenceDiagram
