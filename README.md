@@ -20,8 +20,11 @@
 ### Contents
 
 - [Overview](#overview)
+- [Engineering principles](#engineering-principles)
 - [Project status](#project-status)
+- [Repository snapshot](#repository-snapshot)
 - [Architecture concept](#architecture-concept)
+- [Document workflow concept](#document-workflow-concept)
 - [Technology direction](#technology-direction)
 - [AI, embeddings, and retrieval](#ai-embeddings-and-retrieval)
 - [Data and document lifecycle](#data-and-document-lifecycle)
@@ -31,6 +34,7 @@
 - [Security and privacy](#security-and-privacy)
 - [Deployment and operations](#deployment-and-operations)
 - [Roadmap](#roadmap)
+- [Roadmap timeline](#roadmap-timeline)
 - [Contributing](#contributing)
 - [License](#license)
 
