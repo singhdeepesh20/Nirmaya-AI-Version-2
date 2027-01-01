@@ -189,7 +189,7 @@ npm run dev
 
 Open `http://localhost:3000`. The prototype includes the landing page, mock login and registration screens, dashboard, medical record library, scripted assistant, health insights, profile, and settings. It does not connect to an API or store submitted form data or uploaded files.
 
-To verify the frontend:
+From `frontend/`, verify the prototype with:
 
 ```bash
 npm run lint
