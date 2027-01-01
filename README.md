@@ -260,7 +260,7 @@ gantt
 
 ## Contributing
 
-Contribution and review workflows have not been established yet. For documentation changes, keep the scope focused, verify claims against tracked files, and update the project status table when repository capabilities change. Before proposing an implementation, describe its setup, configuration, and security implications. Include appropriate tests and security review as application code is introduced.
+Contribution and review workflows have not been established yet. For documentation changes, keep the scope focused, verify claims against tracked files, and update the project status table when repository capabilities change. Before proposing an implementation, describe its setup, configuration, and security implications. Include appropriate tests and security review with future application changes.
 
 ## License
 
