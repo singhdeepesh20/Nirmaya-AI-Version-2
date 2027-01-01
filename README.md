@@ -203,7 +203,7 @@ Backend setup and commands are documented in [backend/README.md](backend/README.
 
 ## Security and privacy
 
-The frontend prototype does not implement authentication, authorization, encryption, audit logging, secret management, backups, monitoring, incident response, or data retention. Its fictional sample content is not evidence that health information is protected or that the system meets HIPAA or another regulatory requirement. Compliance depends on the implemented system, operating practices, contracts, and applicable jurisdiction.
+The frontend prototype does not implement authentication or authorization and is not connected to the backend. Protected backend routes require a verified token, but the repository does not demonstrate encryption, audit logging, backups, monitoring, incident response, or data retention. Fictional sample content is not evidence that health information is protected or that the system meets HIPAA or another regulatory requirement. Compliance depends on the implemented system, operating practices, contracts, and applicable jurisdiction.
 
 Before processing real or sensitive health information, design and review:
 
