@@ -28,6 +28,7 @@
 - [Technology direction](#technology-direction)
 - [AI, embeddings, and retrieval](#ai-embeddings-and-retrieval)
 - [Data and document lifecycle](#data-and-document-lifecycle)
+- [Document lifecycle concept](#document-lifecycle-concept)
 - [Repository layout](#repository-layout)
 - [Local setup](#local-setup)
 - [Configuration and developer commands](#configuration-and-developer-commands)
